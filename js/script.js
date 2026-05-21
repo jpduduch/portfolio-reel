@@ -5,6 +5,7 @@ function main() {
     iterate_hello();
 }
 
+// Shows all images at index page
 function portfolio_showReel() {
 
     const imgReel = document.querySelectorAll('.portfolio-snapshot');
@@ -28,7 +29,8 @@ function portfolio_showReel() {
     }, 200)
 }
 
-
+// -----
+// Handles the Hero text animation
 function iterate_hello() {
     const greetings = [
         'Hello, world.',
@@ -44,48 +46,63 @@ function iterate_hello() {
     ];
 
     const targetElement = document.querySelector('#hello');
-    show_greeting(greetings, 0, targetElement);
+    const greeting_settings = {
+        'greetings_array': greetings,
+        'index': 0,
+        'target_element': targetElement
+    }
+    
+    show_greeting(greeting_settings);
 }
 
-function show_greeting(all_greetings, index, element) {
+function show_greeting(settings) {
     // Restarts function once all languages have been used.
-    if (index >= all_greetings.length) {
-        show_greeting(all_greetings, 0, element);
+    if (settings.index >= settings.greetings_array.length) {
+        show_greeting(settings);
         return;
     }
 
-    const phrase = all_greetings[index];
-    type_phrase(all_greetings, index, element, phrase, 0);
+    const sentence_handler = {
+        'sentence': settings.greetings_array[settings.index],
+        'char_position': 0
+    };
+
+    type_phrase(settings, sentence_handler);
 }
 
-function type_phrase(all_greetings, index, element, phrase, char_index) {
-    if (char_index >= phrase.length) {
+function type_phrase(settings, sentence_handler) {
+    if (sentence_handler.char_position >= sentence_handler.sentence.length) {
+        
         // Wait before start deleting written text
         setTimeout(() => {
-            delete_phrase(all_greetings, index, element, phrase);
+            delete_phrase(settings, sentence_handler.sentence);
         }, 1500);
         return;
     }
 
-    element.innerHTML += phrase[char_index];
+    settings.target_element.innerHTML += sentence_handler.sentence[sentence_handler.char_position];
 
     setTimeout(() => {
-        type_phrase(all_greetings, index, element, phrase, char_index + 1);
+        sentence_handler.char_position += 1;
+        type_phrase(settings, sentence_handler);
     }, 100);
 }
 
-function delete_phrase(all_greetings, index, element, phrase) {
-    if (element.innerHTML.length === 0) {
+function delete_phrase(settings, sentence) {
+    if (settings.target_element.innerHTML.length === 0) {
+
         // Wait before start showing next greeting
         setTimeout(() => {
-            show_greeting(all_greetings, index + 1, element);
+            settings.index += 1;
+            show_greeting(settings);
         }, 500);
         return;
     }
 
-    element.innerHTML = element.innerHTML.slice(0, -1);
+    // Slice method with (0, -1): removes a char from a string
+    settings.target_element.innerHTML = settings.target_element.innerHTML.slice(0, -1);
 
     setTimeout(() => {
-        delete_phrase(all_greetings, index, element, phrase);
+        delete_phrase(settings, sentence);
     }, 20);
 }
