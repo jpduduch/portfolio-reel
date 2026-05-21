@@ -1,0 +1,50 @@
+header {
+    height: calc(100vh - 6rem);
+    max-height: 64rem;
+}
+
+#hello:after {
+    content: '_';
+}
+
+.framed {
+    padding: 4vw 12vw;
+}
+
+.pf-sneakpeak {
+    height: 120vh;
+    overflow: hidden;
+}
+
+.portfolio-snapshot {
+    display: none;
+    margin-bottom: 4vw;
+}
+
+@media screen and (min-width: 769px) {
+    .profile-picture {
+        padding-top: 5rem;
+    }
+}
+
+/* Typography styles */
+
+h1.superset {
+    font-size: 6vw;
+}
+
+@media screen and (max-width: 768px) {
+    h1.superset {
+        font-size: 2.5rem;
+    }
+}
+
+a {
+    color: var(--bs-body-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: var(--bs-body-color);
+}

@@ -1,0 +1,37 @@
+# Tags used:
+
+- <nav>
+- <div>
+- <a>
+- <button>
+- <span>
+- <ul>
+- <li>
+- <header>
+- <h1>
+- <p>
+
+# CSS properties used:
+
+- height
+- max-height
+- content
+- padding
+- overflow
+- display
+- margin-bottom
+- min-width
+- font-size
+- max-width
+- color
+- text-decoration
+
+---
+
+# Usage of Bootstrap:
+
+I used bootstrap to make the website both mobile and desktop-friendly by using the `col-*` classes. I also used some pre-baked components such as the tab menu, paddings, font-sizes etc. to speed-up the delivery.
+
+# Usage of Javascript:
+
+I used js to write the 'Hello, world' greetings in different languages via recursion as advised by the duck debugger AI and to display the images caroussel found in the index.html file.
